@@ -1,50 +1,97 @@
 import logging
 import time
+
 from contextlib import asynccontextmanager
-from app.routes.logistics import router as logistics_router
-from app.routes.health import router as health_router
-from app.routes.admin import router as admin_router
-from app.routes.logistics import router as logistics_router
 
-from app.routes.delivery import router as delivery_router
-
-from app.routes.tracking import router as tracking_router
-
-from app.routes.notifications import router as notifications_router
-
-from app.routes.workflow import router as workflow_router
-from app.routes.delivery import router as delivery_router
-
-from app.routes.tracking import router as tracking_router
-
-from app.routes.notifications import router as notifications_router
-
-from app.routes.workflow import router as workflow_router
 from fastapi import FastAPI, Request
+
 from fastapi.middleware.cors import CORSMiddleware
+
 from fastapi.openapi.docs import get_swagger_ui_html
+
 from fastapi.responses import HTMLResponse
 
-from app.database import initialize_database, close_database
 
-# Existing AASRA routers
-from app.routes import patients, ambulances, emergencies, auth
+# --------------------------------------------------
+# EXISTING AASRA ROUTERS
+# --------------------------------------------------
 
-# Days 11–15 routers
+from app.routes import (
+    auth,
+    patients,
+    ambulances,
+    emergencies
+)
+
+
+# --------------------------------------------------
+# EMERGENCY AND DISPATCH
+# --------------------------------------------------
+
 from app.routes.dispatch import router as dispatch_router
 
-from app.routes.blood_banks import router as blood_banks_router
 from app.routes.operations import router as operations_router
 
-# OpenStreetMap routing
-from app.routes.maps import router as maps_router
 
-# bed.live API
+# --------------------------------------------------
+# HOSPITAL AND BLOOD BANK
+# --------------------------------------------------
+
+from app.routes.blood_banks import router as blood_banks_router
+
 from app.routes.bed_live import router as bed_live_router
+
+
+# --------------------------------------------------
+# MEDICAL LOGISTICS AND DELIVERY
+# --------------------------------------------------
+
+from app.routes.logistics import router as logistics_router
+
+from app.routes.delivery import router as delivery_router
+
+
+# --------------------------------------------------
+# REAL-TIME TRACKING AND NOTIFICATIONS
+# --------------------------------------------------
+
+from app.routes.tracking import router as tracking_router
+
+from app.routes.notifications import router as notifications_router
+
+from app.routes.workflow import router as workflow_router
+
+
+# --------------------------------------------------
+# MAPS, ETA AND WEATHER
+# --------------------------------------------------
+
+from app.routes.maps import router as maps_router
 
 from app.routes.eta import router as eta_router
 
 from app.routes.weather import router as weather_router
+
+
+# --------------------------------------------------
+# ADMIN AND HEALTH
+# --------------------------------------------------
+
+from app.routes.admin import router as admin_router
+
+from app.routes.health import router as health_router
+
+
+# --------------------------------------------------
+# DATABASE
+# --------------------------------------------------
+
+from app.database import (
+    initialize_database,
+    close_database
+)
+
+
 # --------------------------------------------------
 # LOGGING CONFIGURATION
 # --------------------------------------------------
@@ -161,49 +208,75 @@ async def request_logging(request: Request, call_next):
 
 
 # --------------------------------------------------
-# EXISTING AASRA ROUTERS
+# CORE AASRA ROUTERS
 # --------------------------------------------------
 
 app.include_router(auth.router)
+
 app.include_router(patients.router)
+
 app.include_router(ambulances.router)
+
 app.include_router(emergencies.router)
-app.include_router(eta_router)
-app.include_router(weather_router)
-app.include_router(health_router)
-app.include_router(admin_router)
-app.include_router(logistics_router)
 
-app.include_router(delivery_router)
 
-app.include_router(tracking_router)
-
-app.include_router(notifications_router)
-
-app.include_router(workflow_router)
 # --------------------------------------------------
-# DAYS 11–15 ROUTERS
+# EMERGENCY AND DISPATCH
 # --------------------------------------------------
 
 app.include_router(dispatch_router)
-app.include_router(blood_banks_router)
+
 app.include_router(operations_router)
+
+
+# --------------------------------------------------
+# HOSPITAL AND BLOOD BANK
+# --------------------------------------------------
+
+# bed.live is the single hospital discovery source.
+app.include_router(bed_live_router)
+
+app.include_router(blood_banks_router)
+
+
+# --------------------------------------------------
+# MEDICAL LOGISTICS AND DELIVERY
+# --------------------------------------------------
 
 app.include_router(logistics_router)
 
 app.include_router(delivery_router)
+
+
+# --------------------------------------------------
+# REAL-TIME TRACKING AND NOTIFICATIONS
+# --------------------------------------------------
 
 app.include_router(tracking_router)
 
 app.include_router(notifications_router)
 
 app.include_router(workflow_router)
+
+
 # --------------------------------------------------
-# OPENSTREETMAP ROUTING
+# MAPS, ETA AND WEATHER
 # --------------------------------------------------
 
 app.include_router(maps_router)
-app.include_router(bed_live_router)
+
+app.include_router(eta_router)
+
+app.include_router(weather_router)
+
+
+# --------------------------------------------------
+# ADMIN AND HEALTH
+# --------------------------------------------------
+
+app.include_router(admin_router)
+
+app.include_router(health_router)
 
 
 # --------------------------------------------------
