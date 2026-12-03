@@ -8,7 +8,15 @@ OSRM_BASE_URL = "https://router.project-osrm.org"
 REQUEST_TIMEOUT = 20
 
 
+import math
+
 def validate_coordinates(latitude: float, longitude: float):
+
+    if not (
+        math.isfinite(latitude)
+        and math.isfinite(longitude)
+    ):
+        raise ValueError("Coordinates must be finite numbers")
 
     if not -90 <= latitude <= 90:
         raise ValueError("Invalid latitude")
