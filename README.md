@@ -34,7 +34,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`. The frontend uses `VITE_API_URL` when set and otherwise calls `http://localhost:8000`.
+Open `http://localhost:5173`. 
 
 ## Patient sign-in flow
 
